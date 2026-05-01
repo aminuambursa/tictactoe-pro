@@ -1,0 +1,88 @@
+/* ============================================================
+   BOARD — Game grid, cells, and win-line highlighting
+   ============================================================ */
+
+.board-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px;
+}
+
+.game-board {
+  display: grid;
+  gap: 8px;
+  width: min(440px, 94vw);
+  height: min(440px, 94vw);
+}
+
+/* Per-size gap tuning */
+.board-4 { gap: 6px; }
+.board-5 { gap: 5px; }
+
+/* ── Cell ────────────────────────────────────────────────── */
+
+.cell {
+  background: var(--cell-bg);
+  border: 2px solid var(--cell-border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: clamp(1.6rem, 7vw, 2.8rem);
+  font-weight: 900;
+  color: transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.cell:hover:not(:disabled):not(.marked) {
+  background: var(--cell-hover);
+  border-color: var(--accent-main);
+  transform: scale(0.96);
+}
+
+.cell:disabled { cursor: default; }
+
+/* ── Marked states ───────────────────────────────────────── */
+
+.cell.marked-x {
+  color: var(--accent-x);
+  border-color: color-mix(in srgb, var(--accent-x) 40%, transparent);
+}
+
+.cell.marked-o {
+  color: var(--accent-o);
+  border-color: color-mix(in srgb, var(--accent-o) 40%, transparent);
+}
+
+/* ── Winning cell highlight ──────────────────────────────── */
+
+.cell.winning-cell {
+  background: var(--win-cell-bg);
+  border-color: var(--accent-main);
+  animation: winPulse 0.6s ease forwards;
+}
+
+@keyframes winPulse {
+  0%   { transform: scale(1); box-shadow: 0 0 0 0 var(--win-glow); }
+  50%  { transform: scale(1.06); box-shadow: 0 0 20px 6px var(--win-glow); }
+  100% { transform: scale(1.04); box-shadow: 0 0 12px 3px var(--win-glow); }
+}
+
+/* ── Smaller cells for larger boards ────────────────────────  */
+
+.board-4 .cell {
+  font-size: clamp(1.3rem, 5vw, 2.2rem);
+  border-radius: 10px;
+}
+
+.board-5 .cell {
+  font-size: clamp(1rem, 4vw, 1.8rem);
+  border-radius: 8px;
+  border-width: 1.5px;
+}

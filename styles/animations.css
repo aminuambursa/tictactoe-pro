@@ -1,0 +1,73 @@
+/* ============================================================
+   ANIMATIONS — Reusable keyframes and transition helpers
+   ============================================================ */
+
+/* ── Cell pop-in ─────────────────────────────────────────── */
+
+.cell.pop {
+  animation: cellPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cellPop {
+  0%   { transform: scale(0.5); opacity: 0.3; }
+  70%  { transform: scale(1.12); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* ── Confetti ────────────────────────────────────────────── */
+
+#confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(0) rotate(0deg);   opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── Shake (invalid move feedback) ──────────────────────── */
+
+.shake {
+  animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+/* ── Fade + slide up ─────────────────────────────────────── */
+
+.fade-in-up {
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Pulse ring (active player) ──────────────────────────── */
+
+.active-turn {
+  animation: turnGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes turnGlow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--win-glow); }
+  50%       { box-shadow: 0 0 12px 4px var(--win-glow); }
+}

@@ -1,0 +1,124 @@
+/* ============================================================
+   BASE — CSS custom properties, resets, and typography
+   ============================================================ */
+
+/* ── Theme variables ─────────────────────────────────────── */
+
+[data-theme="classic"] {
+  --bg-primary:    #f5f0e8;
+  --bg-secondary:  #ede8dc;
+  --bg-card:       #ffffff;
+  --text-primary:  #1a1a1a;
+  --text-secondary:#555555;
+  --accent-x:      #c0392b;
+  --accent-o:      #2980b9;
+  --accent-main:   #8e44ad;
+  --cell-bg:       #ffffff;
+  --cell-border:   #c8bfaf;
+  --cell-hover:    #f0e8d8;
+  --win-glow:      rgba(39,174,96,0.35);
+  --win-cell-bg:   #d5f5e3;
+  --btn-primary:   #8e44ad;
+  --btn-primary-h: #7d3c98;
+  --btn-sec:       #7f8c8d;
+  --btn-sec-h:     #626d6d;
+  --shadow:        rgba(0,0,0,0.12);
+  --modal-bg:      #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg-primary:    #0f0f1a;
+  --bg-secondary:  #1a1a2e;
+  --bg-card:       #16213e;
+  --text-primary:  #e8e8f0;
+  --text-secondary:#8888aa;
+  --accent-x:      #ff6b6b;
+  --accent-o:      #4ecdc4;
+  --accent-main:   #a855f7;
+  --cell-bg:       #1e2040;
+  --cell-border:   #2d3060;
+  --cell-hover:    #252850;
+  --win-glow:      rgba(168,85,247,0.4);
+  --win-cell-bg:   #2d1f4e;
+  --btn-primary:   #a855f7;
+  --btn-primary-h: #9333ea;
+  --btn-sec:       #374151;
+  --btn-sec-h:     #4b5563;
+  --shadow:        rgba(0,0,0,0.5);
+  --modal-bg:      #1e2040;
+}
+
+[data-theme="neon"] {
+  --bg-primary:    #050510;
+  --bg-secondary:  #0a0a20;
+  --bg-card:       #0d0d25;
+  --text-primary:  #e0f0ff;
+  --text-secondary:#6080a0;
+  --accent-x:      #ff2d78;
+  --accent-o:      #00f5d4;
+  --accent-main:   #ffe600;
+  --cell-bg:       #0a0a22;
+  --cell-border:   #1a1a44;
+  --cell-hover:    #12123a;
+  --win-glow:      rgba(255,230,0,0.5);
+  --win-cell-bg:   #1a1a00;
+  --btn-primary:   #ffe600;
+  --btn-primary-h: #ffd000;
+  --btn-sec:       #1a1a44;
+  --btn-sec-h:     #22226a;
+  --shadow:        rgba(0,245,212,0.15);
+  --modal-bg:      #0d0d25;
+}
+
+/* ── Reset ───────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+  line-height: 1.5;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--cell-border); border-radius: 3px; }
+
+/* ── Typography ──────────────────────────────────────────── */
+
+h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+
+/* ── Screens ─────────────────────────────────────────────── */
+
+.screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: screenFadeIn 0.25s ease;
+}
+
+@keyframes screenFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
